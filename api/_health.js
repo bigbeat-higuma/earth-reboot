@@ -16,7 +16,11 @@ export const LIMITS = {
   analysisStaleHours: 36,  // 解析は notify Cron が毎日18:00に更新させる
   historyMaxDaysBehind: 1, // 18:00の記録前は「昨日まで」が正常。2日遅れたら異常
   xMaxSilentDays: 6,       // 投稿は月・水・土。同一文面スキップ1回を見込んでも5日以内
-  watchStaleHours: 12,     // 速報の見張りは3時間おき。GitHub Actions の遅延と数回の失敗を見込む
+  // 速報の見張りは GitHub Actions で「3時間おき」に設定しているが、無料枠の定期実行は
+  // GitHub 側の都合で大幅に間引かれる（2026-11 の実績: 1日2〜3回、12月に入って1日1回、
+  // 間隔は最大23.7時間）。12時間では間引きだけで故障通知が出たため、48時間に緩めた
+  // （2026-12-03）。鍵の失効やワークフロー停止のような本当の停止は、2日以内に拾える。
+  watchStaleHours: 48,
 };
 
 function round1(n) { return Math.round(n * 10) / 10; }

@@ -177,7 +177,9 @@ const healthy = {
 };
 check("見張りが未設定なら対象外", evaluateHealth({ ...healthy, watchLastCheckAt: null }).failed, []);
 check("3時間前に確認済みなら正常", evaluateHealth({ ...healthy, watchLastCheckAt: "2026-11-11T19:20:00Z" }).failed, []);
-check("13時間止まっていたら異常", evaluateHealth({ ...healthy, watchLastCheckAt: "2026-11-11T09:20:00Z" }).failed, ["watch"]);
+check("GitHub の間引きで24時間空いても正常", evaluateHealth({ ...healthy, watchLastCheckAt: "2026-11-10T22:30:00Z" }).failed, []);
+check("47時間なら正常", evaluateHealth({ ...healthy, watchLastCheckAt: "2026-11-09T23:30:00Z" }).failed, []);
+check("49時間止まっていたら異常", evaluateHealth({ ...healthy, watchLastCheckAt: "2026-11-09T21:30:00Z" }).failed, ["watch"]);
 
 console.log(fail ? `\n${fail} 件失敗` : "\nすべて成功");
 process.exit(fail ? 1 : 0);
